@@ -1,0 +1,77 @@
+<template>
+  <view class="profile-card">
+    <image v-if="avatarUrl" class="profile-avatar" :src="avatarUrl" mode="aspectFill" />
+    <view v-else class="profile-avatar profile-avatar--placeholder">
+      <view class="profile-avatar__head" />
+      <view class="profile-avatar__body" />
+    </view>
+    <text class="profile-name">{{ displayName }}</text>
+  </view>
+</template>
+
+<script setup lang="ts">
+import { useAuthStore } from '@/stores'
+
+const authStore = useAuthStore()
+const avatarUrl = computed(() => authStore.profile?.avatarUrl ?? '')
+const displayName = computed(() => authStore.profile?.nickname?.trim() || '用户')
+</script>
+
+<style lang="scss" scoped>
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 180px;
+  padding: 29px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 35px rgba(35, 55, 90, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--app-primary-soft-color);
+}
+
+.profile-avatar--placeholder {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom right, #e4edff, #d3e0ff);
+}
+
+.profile-avatar__head {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: var(--app-primary-color);
+  transform: translateX(-50%);
+}
+
+.profile-avatar__body {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 47px;
+  height: 35px;
+  border-radius: 26px 26px 0 0;
+  background-color: var(--app-primary-color);
+  transform: translateX(-50%);
+}
+
+.profile-name {
+  margin-top: 14px;
+  color: var(--app-text-color);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+</style>

@@ -1,0 +1,3 @@
+{
+  "targets": ["APP-ANDROID", "APP-IOS", "APP-HARMONY", "WEB"]
+}

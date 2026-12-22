@@ -1,0 +1,16 @@
+<template>
+  <view class="app-page">
+    <slot />
+  </view>
+</template>
+
+<style lang="scss" scoped>
+.app-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1;
+  background-color: var(--app-background-color);
+  background: linear-gradient(to bottom, #edf3ff, #f5f7fb);
+}
+</style>

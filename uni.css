@@ -1,0 +1,14 @@
+page {
+  --app-background-color: #f5f7fb;
+  --app-surface-color: #ffffff;
+  --app-text-color: #172033;
+  --app-muted-text-color: #7b8497;
+  --app-border-color: #e7ebf3;
+  --app-primary-color: #356dff;
+  --app-primary-soft-color: #edf3ff;
+  --app-success-color: #00b42a;
+  --app-danger-color: #f04438;
+
+  background-color: var(--app-background-color);
+  color: var(--app-text-color);
+}

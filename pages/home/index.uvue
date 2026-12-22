@@ -1,0 +1,79 @@
+<template>
+  <AppPage>
+    <view class="article-feed">
+      <view v-if="status === 'loading'" class="article-feed__item">
+        <PageFeedback message="正在加载文章…" />
+      </view>
+      <view v-else-if="status === 'error'" class="article-feed__item">
+        <PageFeedback message="文章加载失败，请稍后重试" retryable @retry="refresh" />
+      </view>
+      <template v-else>
+        <view v-if="refreshFailed" class="article-feed__item">
+          <PageFeedback message="刷新失败，请重试" retryable @retry="refresh" />
+        </view>
+        <view v-if="status === 'empty'" class="article-feed__item">
+          <PageFeedback message="暂无文章" />
+        </view>
+        <template v-else>
+          <view v-for="article in items" :key="article.id" class="article-feed__item">
+            <ArticleCard :article="article" />
+          </view>
+          <view v-if="loadingMore" class="article-feed__item">
+            <PageFeedback message="正在加载更多…" />
+          </view>
+          <view v-else-if="loadMoreFailed" class="article-feed__item">
+            <PageFeedback message="加载更多失败" retryable @retry="retryLoadMore" />
+          </view>
+          <view v-else-if="!hasNextPage" class="article-feed__item">
+            <PageFeedback message="没有更多文章了" />
+          </view>
+        </template>
+      </template>
+    </view>
+  </AppPage>
+</template>
+
+<script setup lang="ts">
+import AppPage from '@/components/layout/AppPage.uvue'
+import PageFeedback from '@/components/ui/PageFeedback.uvue'
+import ArticleCard from './components/article-card.uvue'
+import { useArticleFeed } from './hooks/use-article-feed'
+
+const {
+  status,
+  items,
+  hasNextPage,
+  loadingMore,
+  loadMoreFailed,
+  refreshFailed,
+  refresh,
+  loadMore,
+  retryLoadMore,
+} = useArticleFeed()
+
+onLoad(() => void refresh())
+onReachBottom(() => void loadMore())
+onPullDownRefresh(async () => {
+  try {
+    await refresh()
+  } finally {
+    uni.stopPullDownRefresh()
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.article-feed {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px calc(24px + var(--uni-safe-area-inset-bottom));
+}
+
+.article-feed__item {
+  margin-bottom: 14px;
+}
+</style>

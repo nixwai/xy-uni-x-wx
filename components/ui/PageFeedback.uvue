@@ -1,0 +1,38 @@
+<template>
+  <view class="page-feedback">
+    <!-- #ifdef WEB -->
+    <text class="page-feedback__message" role="status">{{ message }}</text>
+    <!-- #endif -->
+    <!-- #ifndef WEB -->
+    <text class="page-feedback__message">{{ message }}</text>
+    <!-- #endif -->
+    <AppButton v-if="retryable" variant="secondary" :block="false" @tap="emit('retry')">
+      重试
+    </AppButton>
+  </view>
+</template>
+
+<script setup lang="ts">
+import AppButton from './AppButton.uvue'
+
+defineProps<{ message: string; retryable?: boolean }>()
+const emit = defineEmits<{ retry: [] }>()
+</script>
+
+<style lang="scss" scoped>
+.page-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.page-feedback__message {
+  margin-bottom: 12px;
+  color: #515d73;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+</style>

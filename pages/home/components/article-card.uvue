@@ -1,0 +1,64 @@
+<template>
+  <navigator
+    class="article-card"
+    :url="url"
+    open-type="navigate"
+    hover-class="article-card--pressed"
+  >
+    <view class="article-card__media">
+      <image class="article-card__cover" :src="article.coverUrl" mode="aspectFill" />
+    </view>
+    <text class="article-card__title">{{ article.title }}</text>
+  </navigator>
+</template>
+
+<script setup lang="ts">
+import type { ArticlePublicCard } from '@/services/api/article'
+import { getPageUrl } from '@/router'
+import { PAGE_PATHS } from '@/router/routes'
+
+const props = defineProps<{ article: ArticlePublicCard }>()
+const url = computed(() => getPageUrl(PAGE_PATHS.articleDetail, { id: props.article.id }))
+</script>
+
+<style lang="scss" scoped>
+.article-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--app-border-color);
+  border-radius: 16px;
+  background-color: var(--app-surface-color);
+  box-shadow: 0 2px 8px rgba(23, 32, 51, 0.05);
+}
+
+.article-card--pressed {
+  opacity: 0.8;
+}
+
+.article-card__media {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 56.25%;
+  overflow: hidden;
+  background-color: #e7ebf3;
+}
+
+.article-card__cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.article-card__title {
+  padding: 13px 16px 16px;
+  color: var(--app-text-color);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-all;
+}
+</style>

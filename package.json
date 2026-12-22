@@ -1,0 +1,33 @@
+{
+  "name": "xy-uni-x-wx",
+  "version": "0.1.0",
+  "private": true,
+  "description": "面向 App 与 Web 的 uni-app x 蒸汽模式前端项目",
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint --deny-warnings .",
+    "format": "oxfmt --write \"**/*.ts\" && prettier --write \"**/*.{uvue,uts}\"",
+    "format:check": "oxfmt --check \"**/*.ts\" && prettier --check \"**/*.{uvue,uts}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm lint && pnpm format:check && pnpm test:coverage"
+  },
+  "devDependencies": {
+    "@types/node": "22.12.0",
+    "@vitest/coverage-v8": "2.1.9",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.93.0",
+    "pinia": "2.1.7",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vitest": "2.1.9",
+    "vue": "3.4.21",
+    "vue-demi": "0.14.10"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

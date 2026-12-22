@@ -1,0 +1,161 @@
+<template>
+  <!-- #ifdef APP -->
+  <view
+    class="app-button"
+    :class="[
+      `app-button--${variant}`,
+      {
+        'app-button--block': block,
+        'app-button--disabled': disabled || loading,
+      },
+    ]"
+    :hover-class="disabled || loading ? 'none' : 'app-button--hover'"
+    @click="handleClick"
+  >
+    <view v-if="loading" class="app-button__loading" :class="`app-button__loading--${variant}`" />
+    <text class="app-button__text" :class="`app-button__text--${variant}`"><slot /></text>
+  </view>
+  <!-- #endif -->
+  <!-- #ifdef WEB -->
+  <view
+    class="app-button"
+    :class="[
+      `app-button--${variant}`,
+      {
+        'app-button--block': block,
+        'app-button--disabled': disabled || loading,
+      },
+    ]"
+    :hover-class="disabled || loading ? 'none' : 'app-button--hover'"
+    role="button"
+    :aria-disabled="disabled || loading"
+    :tabindex="disabled || loading ? -1 : 0"
+    @click="handleClick"
+    @keydown.enter.prevent="handleClick"
+    @keydown.space.prevent="handleClick"
+  >
+    <view v-if="loading" class="app-button__loading" :class="`app-button__loading--${variant}`" />
+    <text class="app-button__text" :class="`app-button__text--${variant}`"><slot /></text>
+  </view>
+  <!-- #endif -->
+</template>
+
+<script setup lang="ts">
+const props = withDefaults(
+  defineProps<{
+    variant?: 'primary' | 'secondary' | 'ghost'
+    block?: boolean
+    loading?: boolean
+    disabled?: boolean
+  }>(),
+  {
+    variant: 'primary',
+    block: true,
+    loading: false,
+    disabled: false,
+  },
+)
+
+const emit = defineEmits<{
+  tap: []
+}>()
+
+function handleClick(): void {
+  if (!props.disabled && !props.loading) {
+    emit('tap')
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.app-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 14px;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease,
+    background-color 160ms ease;
+}
+
+.app-button--block {
+  width: 100%;
+}
+
+.app-button--primary {
+  background-color: var(--app-primary-color);
+  box-shadow: 0 8px 16px rgba(53, 109, 255, 0.2);
+}
+
+.app-button--secondary {
+  background-color: var(--app-primary-soft-color);
+}
+
+.app-button--ghost {
+  background-color: #fff2f0;
+}
+
+.app-button--hover {
+  opacity: 0.78;
+  transform: translateY(1px);
+}
+
+.app-button--disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.app-button__text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.app-button__text--primary {
+  color: #ffffff;
+}
+
+.app-button__text--secondary {
+  color: var(--app-primary-color);
+}
+
+.app-button__text--ghost {
+  color: var(--app-danger-color);
+}
+
+.app-button__loading {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-right: 7px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #ffffff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: app-button-spin 680ms linear infinite;
+}
+
+.app-button__loading--secondary {
+  border-color: var(--app-primary-color);
+  border-right-color: transparent;
+}
+
+.app-button__loading--ghost {
+  border-color: var(--app-danger-color);
+  border-right-color: transparent;
+}
+
+@keyframes app-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>

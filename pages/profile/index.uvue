@@ -1,0 +1,45 @@
+<template>
+  <AppPage>
+    <view class="profile-page">
+      <view class="profile-content">
+        <ProfileLoading v-if="authStore.status === 'loading'" />
+        <ProfileUserInfo v-else-if="authStore.isAuthenticated" />
+        <ProfileGuest v-else />
+      </view>
+
+      <ProfileLogoutButton v-if="authStore.isAuthenticated" />
+    </view>
+  </AppPage>
+</template>
+
+<script setup lang="ts">
+import AppPage from '@/components/layout/AppPage.uvue'
+import { useAuthStore } from '@/stores'
+import ProfileGuest from './components/profile-guest.uvue'
+import ProfileLoading from './components/profile-loading.uvue'
+import ProfileLogoutButton from './components/profile-logout-button.uvue'
+import ProfileUserInfo from './components/profile-user-info.uvue'
+
+const authStore = useAuthStore()
+
+onMounted(() => {
+  // 进入个人页时恢复本地认证状态，恢复失败时按未登录视图展示错误提示。
+  void authStore.hydrate().catch(() => undefined)
+})
+</script>
+
+<style lang="scss" scoped>
+.profile-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 20px 16px calc(80px + var(--uni-safe-area-inset-bottom));
+}
+
+.profile-content {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+</style>

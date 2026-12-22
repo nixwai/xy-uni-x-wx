@@ -1,0 +1,73 @@
+<template>
+  <AppPage>
+    <view class="article-detail">
+      <PageFeedback v-if="status === 'loading'" message="正在加载文章…" />
+      <PageFeedback v-else-if="status === 'unavailable'" message="文章已不可用" />
+      <PageFeedback
+        v-else-if="status === 'error'"
+        message="文章加载失败，请稍后重试"
+        retryable
+        @retry="retry"
+      />
+      <view v-else-if="article" class="article-detail__content">
+        <text class="article-detail__title">{{ article.title }}</text>
+        <text v-if="article.summary?.trim()" class="article-detail__summary">{{
+          article.summary
+        }}</text>
+        <ArticleBody :body-html="article.bodyHtml" />
+      </view>
+    </view>
+  </AppPage>
+</template>
+
+<script setup lang="ts">
+import AppPage from '@/components/layout/AppPage.uvue'
+import PageFeedback from '@/components/ui/PageFeedback.uvue'
+import ArticleBody from './components/article-body.uvue'
+import { useArticleDetail } from './hooks/use-article-detail'
+
+const { status, article, load, retry } = useArticleDetail()
+
+onLoad((query) => void load(query?.id))
+</script>
+
+<style lang="scss" scoped>
+.article-detail {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px calc(32px + var(--uni-safe-area-inset-bottom));
+  background-color: var(--app-surface-color);
+}
+
+.article-detail__content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.article-detail__title {
+  margin-bottom: 16px;
+  color: var(--app-text-color);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.article-detail__summary {
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--app-primary-color);
+  background-color: var(--app-primary-soft-color);
+  color: #3d4b65;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+</style>

@@ -1,0 +1,43 @@
+<template>
+  <!-- #ifdef APP -->
+  <rich-text
+    class="article-body"
+    :nodes="html"
+    :user-select="true"
+    mode="native"
+    @itemclick="handleItemClick"
+  />
+  <!-- #endif -->
+  <!-- #ifdef WEB -->
+  <rich-text class="article-body" :nodes="html" :user-select="true" />
+  <!-- #endif -->
+</template>
+
+<script setup lang="ts">
+// #ifdef APP
+import { openExternalLink } from '@/router'
+// #endif
+import { toRichTextHtml } from '../utils/rich-text'
+
+const props = defineProps<{ bodyHtml: string }>()
+const html = computed(() => toRichTextHtml(props.bodyHtml))
+
+// #ifdef APP
+function handleItemClick(event: UniRichTextItemClickEvent): void {
+  const href = event.detail.href
+  if (typeof href === 'string') {
+    void openExternalLink(href)
+  }
+}
+// #endif
+</script>
+
+<style lang="scss" scoped>
+.article-body {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  word-break: break-all;
+}
+</style>
